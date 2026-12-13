@@ -10,7 +10,7 @@
 Summary: Security module for the Apache HTTP Server
 Name: mod_security
 Version: 2.9.6
-Release: 2.1%{?dist}.1
+Release: 2.2%{?dist}.1
 License: ASL 2.0
 URL: http://www.modsecurity.org/
 Source: https://github.com/SpiderLabs/ModSecurity/releases/download/v%{version}/modsecurity-%{version}.tar.gz
@@ -24,6 +24,8 @@ Patch3: mod_security-2.9.6-CVE-2025-47947.patch
 Patch4: mod_security-2.9.6-CVE-2025-48866.patch
 # https://github.com/owasp-modsecurity/ModSecurity/commit/6d7e8eb18f2d7d368fb8e29516fcdeaeb8d349b8.patch
 Patch5: mod_security-2.9.6-CVE-2025-54571.patch
+# CVE-2026-104269 - from github.com: https://github.com/owasp-modsecurity/ModSecurity/commit/c6bd53d2dd96766b3afdc35d9929ebb20925d13d.patch
+Patch6: mod_security-2.9.6-CVE-2026-104269.patch
 
 Requires: httpd httpd-mmn = %{_httpd_mmn}
 %if 0%{?fedora} || 0%{?rhel} > 7
@@ -147,6 +149,9 @@ install -m0644 mlogc/mlogc-default.conf %{buildroot}%{_sysconfdir}/mlogc.conf
 %endif
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 2.9.6-2.2.1
+- Fix CVE-2026-104269
+
 * Mon Mar 23 2026 Max Spevack <max@ciq.com> - 2.9.6-2.1.1
 - Fix CVE-2025-54571
 
